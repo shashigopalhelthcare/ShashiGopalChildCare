@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Moon, Sun } from 'lucide-react';
+import { useAdaptiveMotion } from '@/lib/adaptive-motion';
 import { cn } from '@/lib/utils';
 
 interface CowFeedingSceneProps {
@@ -18,6 +19,7 @@ export function CowFeedingScene({
   fallbackCaption,
 }: CowFeedingSceneProps) {
   const [timeOfDay, setTimeOfDay] = useState<'day' | 'night'>('day');
+  const { tier } = useAdaptiveMotion();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const headRef = useRef<SVGGElement | null>(null);
   const earRef = useRef<SVGPathElement | null>(null);
@@ -27,9 +29,21 @@ export function CowFeedingScene({
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || tier === 'minimal') return;
 
     gsap.registerPlugin(ScrollTrigger);
+
+    let isInView = false;
+    let ambientTl: gsap.core.Timeline | null = null;
+
+    const syncPlayback = () => {
+      if (!ambientTl) return;
+      if (isInView && !document.hidden) {
+        ambientTl.play();
+      } else {
+        ambientTl.pause();
+      }
+    };
 
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -41,7 +55,7 @@ export function CowFeedingScene({
             scaleY: 1,
             opacity: 1,
             transformOrigin: 'bottom center',
-            duration: 1.2,
+            duration: tier === 'lightweight' ? 0.6 : 1.2,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: root,
@@ -52,53 +66,100 @@ export function CowFeedingScene({
         );
       }
 
+      if (tier === 'lightweight') return;
+
+      ambientTl = gsap.timeline({ paused: true });
+
       if (headRef.current) {
-        gsap.to(headRef.current, {
-          rotation: 2.5,
-          transformOrigin: '85% 45%',
-          duration: 3.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
+        ambientTl.to(
+          headRef.current,
+          {
+            rotation: 2.5,
+            transformOrigin: '85% 45%',
+            duration: 3.2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          },
+          0
+        );
       }
 
       if (earRef.current) {
-        gsap.to(earRef.current, {
-          rotation: -5,
-          transformOrigin: '80% 20%',
-          duration: 2.4,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
+        ambientTl.to(
+          earRef.current,
+          {
+            rotation: -5,
+            transformOrigin: '80% 20%',
+            duration: 2.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          },
+          0
+        );
       }
 
       if (tailRef.current) {
-        gsap.to(tailRef.current, {
-          rotation: 4,
-          transformOrigin: 'top center',
-          duration: 2.8,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
+        ambientTl.to(
+          tailRef.current,
+          {
+            rotation: 4,
+            transformOrigin: 'top center',
+            duration: 2.8,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          },
+          0
+        );
       }
 
       if (grassRef.current) {
-        gsap.to(grassRef.current, {
-          rotation: 2,
-          transformOrigin: 'bottom center',
-          duration: 3.6,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
+        ambientTl.to(
+          grassRef.current,
+          {
+            rotation: 2,
+            transformOrigin: 'bottom center',
+            duration: 3.6,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          },
+          0
+        );
       }
+
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top bottom',
+        end: 'bottom top',
+        onEnter: () => {
+          isInView = true;
+          syncPlayback();
+        },
+        onLeave: () => {
+          isInView = false;
+          syncPlayback();
+        },
+        onEnterBack: () => {
+          isInView = true;
+          syncPlayback();
+        },
+        onLeaveBack: () => {
+          isInView = false;
+          syncPlayback();
+        },
+      });
     });
 
-    return () => mm.revert();
-  }, []);
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    return () => {
+      document.removeEventListener('visibilitychange', syncPlayback);
+      mm.revert();
+    };
+  }, [tier]);
 
   const isNight = timeOfDay === 'night';
 
