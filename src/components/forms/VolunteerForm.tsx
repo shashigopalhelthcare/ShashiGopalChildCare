@@ -19,6 +19,8 @@ export function VolunteerForm({ initiative }: VolunteerFormProps) {
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const schema = z.object({
@@ -37,7 +39,7 @@ export function VolunteerForm({ initiative }: VolunteerFormProps) {
     message: z.string().trim().min(5, t('requiredField')),
   });
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (honeypot) return;
 
@@ -53,7 +55,35 @@ export function VolunteerForm({ initiative }: VolunteerFormProps) {
     }
 
     setErrors({});
-    setSubmitted(true);
+    setSubmitError('');
+    setSubmitting(true);
+
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          initiative,
+          name: result.data.name,
+          phone: result.data.phone,
+          email: result.data.email ?? '',
+          message: result.data.message,
+          honeypot,
+        }),
+      });
+
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => ({}))) as { error?: string };
+        setSubmitError(payload.error ?? 'Submission failed. Please try again.');
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Network error. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -147,8 +177,14 @@ export function VolunteerForm({ initiative }: VolunteerFormProps) {
         />
       </FormField>
 
-      <Button type="submit" variant="primary">
-        {t('submit')}
+      {submitError ? (
+        <p role="alert" className="text-sm font-medium text-error">
+          {submitError}
+        </p>
+      ) : null}
+
+      <Button type="submit" variant="primary" disabled={submitting}>
+        {submitting ? t('submitting') : t('submit')}
       </Button>
     </form>
   );

@@ -69,7 +69,7 @@ export function HeroSection({
                 <span>{primaryCta}</span>
                 <ArrowRight className="h-4 w-4" />
               </LinkButton>
-              <LinkButton href="/mission-2040" variant="secondary" size="lg">
+              <LinkButton href="/foundation" variant="secondary" size="lg">
                 {secondaryCta}
               </LinkButton>
             </motion.div>

@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { motion } from 'motion/react';
 import { usePathname, useRouter } from '@/i18n/routing';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 export function LanguageSwitcher() {
@@ -38,7 +39,7 @@ export function LanguageSwitcher() {
             {isActive ? (
               <motion.span
                 layoutId="lang-pill"
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: DURATION.fast, ease: EASE_EDITORIAL }}
                 className="absolute inset-0 -z-10 rounded-[3px] bg-purple"
               />
             ) : null}

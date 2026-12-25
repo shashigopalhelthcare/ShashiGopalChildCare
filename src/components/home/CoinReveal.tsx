@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { DURATION, EASE_EDITORIAL } from '@/lib/motion';
 
 export function CoinReveal() {
   return (
@@ -8,8 +9,9 @@ export function CoinReveal() {
       initial={{ opacity: 0, rotateY: -75, scale: 0.92 }}
       whileInView={{ opacity: 1, rotateY: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: DURATION.slow, ease: EASE_EDITORIAL }}
       whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.98 }}
       className="inline-flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-gold/15 text-gold shadow-none sm:h-28 sm:w-28"
       style={{ perspective: 800 }}
       aria-hidden="true"
