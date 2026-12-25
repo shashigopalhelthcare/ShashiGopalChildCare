@@ -112,7 +112,7 @@ All content tables use explicit `_en` and `_hi` columns for clean SQL querying, 
 11. **`impact_metrics`** (Verified Statistics & Mission 2040 Progress) — `id`, `initiative ('childcare' | 'akshya_patra' | 'mission_2040')`, `metric_key`, `value_numeric`, `unit_en`, `unit_hi`, `label_en`, `label_hi`, `target_numeric (nullable)`, `verified_source_note`, `is_verified (boolean)`, `status`, `sort_order`
    - *Rule:* Public queries filter `status = 'published' AND is_verified = true` so unverified numbers can never leak publicly.
 12. **`gallery_items`** — `id`, `initiative ('childcare' | 'akshya_patra' | 'mission_2040' | 'doctor_professional')`, `image_url`, `caption_en`, `caption_hi`, `alt_en`, `alt_hi`, `event_id (nullable FK)`, `sort_order`, `status`, `created_at`
-13. **`inquiries`** (Volunteer & Contact Submissions) — `id`, `initiative ('general' | 'akshya_patra' | 'mission_2040' | 'donation_notify')`, `name`, `phone`, `email`, `availability`, `message`, `status ('new' | 'reviewed' | 'archived')`, `created_at`
+14. **`foundation_initiatives`** — `id`, `slug (unique)`, `title_en`, `title_hi`, `summary_en`, `summary_hi`, `body_en`, `body_hi`, `motif_key`, `sort_order`, `status ('draft' | 'published')`, `created_at`, `updated_at` (configurable initiatives under Shashi Gopal Navdhara Foundation)
 
 ### Row Level Security (RLS) Summary
 - **Public (`anon`)**: `SELECT` only where `status = 'published'` on content tables; `INSERT` only on `inquiries` (validated via Server Action / Route Handler with rate limit + honeypot).

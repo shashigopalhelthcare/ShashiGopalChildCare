@@ -73,3 +73,12 @@ The website represents **four distinct initiatives**:
 - **Documentation First:** No application code is written until `docs/PROJECT_REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/SITEMAP.md`, `docs/DESIGN_SYSTEM.md`, `docs/ANIMATION_PLAN.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/CLIENT_INFORMATION_REQUIRED.md`, and `AGENTS.md` are reviewed and approved.
 - **Code Quality:** Small, single-purpose functions/components, strict TypeScript types (no `any`), no duplicated logic, and clean separation between server data fetching and client interactive/animated components.
 - **Verification:** Every phase must pass `tsc --noEmit`, `npm run lint`, and `npm run build` before moving to the next phase.
+
+---
+
+## 8. Adaptive Motion, Responsiveness & Media Optimization Rules
+
+- **Three Motion Tiers (`enhanced`, `lightweight`, `minimal`):** Adapt animation complexity using `prefers-reduced-motion`, hardware concurrency, device memory, `navigator.connection.saveData`, viewport size, observed frame rate, and manual user preference—never relying solely on user-agent detection.
+- **GPU-Only & Lifecycle Discipline:** Animate only `transform`, `opacity`, and restrained `clip-path`. Pause looping animations when off-screen or when `document.hidden` (`visibilitychange`), and always clean up GSAP timelines, `ScrollTrigger`s, observers, and listeners on unmount.
+- **Responsiveness (`320px` to `2560px+`):** Adapt mobile compositions rather than shrinking desktop layouts. Use `overflow-x: clip` (preserving `position: sticky`) to prevent horizontal overflow across English and Hindi.
+- **Media & Bundle Discipline:** Serve AVIF/WebP via `next/image`, lazy-load below-the-fold media, dynamically import heavy GSAP scenes, never auto-play heavy background videos, and provide static fallbacks for complex illustrations.

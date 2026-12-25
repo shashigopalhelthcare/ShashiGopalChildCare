@@ -16,9 +16,11 @@ The platform must balance **clinical trust and warmth** (for pediatric childcare
 
 ---
 
-## 2. The Four Initiatives & Functional Requirements
+## 2. Two Primary Organizational Pillars & Functional Requirements
 
-### 2.1 Shashi Gopal Health Care (Core Pediatric & Academic Presence)
+The platform is structured around **two primary pillars** (plus a future-ready Donation Coming Soon page):
+
+### 2.1 Pillar 1: Shashi Gopal ChildCare (Core Pediatric & Academic Presence)
 - **Purpose:** Informational website establishing clinical trust, academic credibility, accessibility, and community care under **Shashi Gopal Health Care**, led by **Dr. Roushan Shukla (Child Care Specialist)**.
 - **Required Content Modules (8 Dedicated Sections):**
   1. **About Dr. Roushan Shukla:** Biography, philosophy of care, and clinical-academic leadership.
@@ -36,25 +38,18 @@ The platform must balance **clinical trust and warmth** (for pediatric childcare
   - **NO** unverified medical claims, fabricated testimonials, or invented publication titles, journal names, qualifications, institutions, awards, or statistics.
   - **NO** AI-generated portraits representing Dr. Roushan Shukla; **NO** replacement logo generation.
 
-### 2.2 Akshya Patra (Cow Welfare NGO)
-- **Purpose:** Showcase compassionate cow care and mobilize community volunteers.
-- **Required Content Modules:**
-  - Mission overview and **24×7 food and care initiative** story.
-  - Activities and daily care routines.
-  - Upcoming and past events.
-  - Photo/video gallery.
-  - Verified impact statistics (rendered dynamically only from verified CMS entries; hidden or marked pending if unverified).
-  - Volunteer participation & interest form (name, contact, availability, area of interest — stored in Supabase for admin review).
-
-### 2.3 Mission 2040 ("Cleanest, Greenest, Purest Bilaspur")
-- **Purpose:** Inspire civic pride and track tangible environmental progress toward 2040.
-- **Required Content Modules:**
-  - Vision & roadmap for Cleanest, Greenest, Purest Bilaspur.
-  - Core pillars: Tree plantations, cleanliness drives, and environmental awareness.
-  - Upcoming campaigns (with dates, locations, and volunteer sign-up).
-  - Completed projects showcase (before/after or milestone cards, gallery).
-  - Progress tracking dashboard (verified metrics such as trees planted, drives completed, volunteers engaged — driven by CMS data).
-  - Volunteer participation form.
+### 2.2 Pillar 2: Shashi Gopal Navdhara Foundation
+- **Purpose:** Centralized civic, humanitarian, and environmental arm uniting all community initiatives under **Shashi Gopal Navdhara Foundation**, with configurable CMS support for future programs.
+- **Expandable Initiatives:**
+  1. **Blood Donation** (`/foundation/blood-donation`)
+  2. **Animal Welfare** (`/foundation/animal-welfare`, including the **Akshya Patra** cow care and 24×7 feeding initiative)
+  3. **Green Mission** (`/foundation/green-mission`, tree plantation & care)
+  4. **Health Camps** (`/foundation/health-camps`)
+  5. **Cleanliness Drives** (`/foundation/cleanliness-drives`)
+  6. **Community Welfare Programs** (`/foundation/community-welfare`)
+  7. **Mission Navdhara 2040** (`/foundation/mission-navdhara-2040`, long-term vision for Cleanest, Greenest, Purest Bilaspur)
+- **Preserved Redirects:** `/akshya-patra` redirects to `/foundation/animal-welfare`; `/mission-2040` redirects to `/foundation/mission-navdhara-2040`.
+- **Volunteer Participation:** Inquiry/interest form only (no online payments, no fabricated NGO credentials or statistics).
 
 ### 2.4 Donation (Dedicated Coming Soon Page)
 - **Purpose:** Communicate transparency and readiness for future charitable contributions without processing payments today.

@@ -41,7 +41,8 @@ All four initiatives share the same typography, spacing, and hairline border sys
 
 | Initiative | `data-theme` | Primary Surface | Accent / Structural Anchor | Mood |
 | :--- | :--- | :--- | :--- | :--- |
-| **Shashi Gopal Health Care** | `childcare` | `#F7F6EF` (Ivory) | `#4E2A5E` (Sophisticated Purple) + `#B33939` (Restrained Red) / `#2D6A4F` (Subtle Green) | Clinical authority, pediatric warmth |
+| **Shashi Gopal ChildCare** | `childcare` | `#FAF8F5` (Ivory) | `#602D91` / `#4E2A5E` (Purple) + `#B33939` (Red) | Clinical authority, pediatric warmth |
+| **Shashi Gopal Navdhara Foundation** | `foundation` | `#F7F6EF` / `#DDE8D8` | `#2D6A4F` (Forest Green) + `#D6A55D` (Earth Gold) | Nature-inspired civic vitality (pending official branding approval) |
 | **Akshya Patra** | `akshya-patra` | `#F7F6EF` / `#FFFFFF` | `#D6A55D` (Gold) + `#2D6A4F` (Subtle Green) | Compassionate stewardship |
 | **Mission 2040** | `mission-2040` | `#DDE8D8` (Sage bands) | `#2D6A4F` (Subtle Green) + `#243746` (Slate Navy) | Clean, green civic momentum |
 | **Donation (Coming Soon)** | `donate` | `#243746` (Slate Navy) or `#F7F6EF` | `#D6A55D` (Gold hairline rules) | Dignified, transparent restraint |

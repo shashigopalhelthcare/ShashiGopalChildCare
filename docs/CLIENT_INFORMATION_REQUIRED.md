@@ -31,7 +31,14 @@
 
 ---
 
-## 2. Akshya Patra (Cow Welfare NGO)
+## 2. Shashi Gopal Navdhara Foundation (Umbrella NGO & Initiatives)
+
+| Item | Status | Notes / Format Needed |
+| :--- | :--- | :--- |
+| Final Organizational Relationship | `[PENDING CLIENT INPUT]` | Confirm legal/operational relationship between ChildCare, Navdhara Foundation, Akshya Patra & Mission Navdhara 2040 |
+| Official Foundation Registration / 80G / 12A / Darpan ID | `[PENDING CLIENT INPUT]` | Only if applicable and approved for public display |
+| Official Foundation Branding & Logo | `[PENDING CLIENT INPUT]` | Subject to official branding approval (nature-inspired identity proposed) |
+| Blood Donation / Health Camps / Cleanliness / Green Mission / Community Welfare Details | `[PENDING CLIENT INPUT]` | Verified schedules, locations, and coordinator contacts |
 
 | Item | Status | Notes / Format Needed |
 | :--- | :--- | :--- |

@@ -9,34 +9,22 @@ All public routes support seamless English (`/` or `/en/...`) and Hindi (`/hi/..
 ```text
 / (en) | /hi (hi)
 │
-├── /                                   # Unified Home: Hero, 4 Initiatives Overview,
-│                                       # Daily ₹1 Checkup Highlight, Latest Announcements,
-│                                       # Health Articles Preview, Impact Snapshot
+├── /                                   # Unified Home: Two Primary Pillars (ChildCare & Navdhara Foundation),
+│                                       # Daily ₹1 Checkup Highlight, Mission Navdhara 2040 Preview & Contact
 │
-├── /childcare                          # Shashi Gopal Health Care & Dr. Roushan Shukla Hub
-│   ├── #about-doctor                   # 1. About Dr. Roushan Shukla (Child Care Specialist)
-│   ├── #qualifications                 # 2. Professional Qualifications & Experience
-│   ├── #clinical-practice              # 3. Clinical Practice & Child Healthcare
-│   ├── #research                       # 4. Research & International Publications (DOI/links)
-│   ├── #medical-education              # 5. Medical Education & Mentorship (Residents/Fellows)
-│   ├── #achievements                   # 6. Achievements & Recognitions
-│   ├── #one-rupee-checkup              # 7. Daily ₹1 Checkup Initiative
-│   └── #social-welfare                 # 8. Social Welfare Contributions (Akshya Patra / Mission 2040)
-│                                       # (NOTE: Strictly informational; no booking/EMR)
+├── /childcare                          # Pillar 1: Shashi Gopal ChildCare & Dr. Roushan Shukla
 │
-├── /akshya-patra                       # Akshya Patra (Cow Welfare NGO)
-│   ├── #care-24x7                      # 24×7 Food & Care Initiative
-│   ├── #activities                     # Daily Activities & Care Programs
-│   ├── #impact                         # Verified Impact Statistics
-│   ├── #events                         # Upcoming & Past Events
-│   └── #volunteer                      # Volunteer Participation Form
+├── /foundation                         # Pillar 2: Shashi Gopal Navdhara Foundation Landing
+│   ├── /foundation/blood-donation      # Blood Donation
+│   ├── /foundation/animal-welfare      # Animal Welfare (incl. Akshya Patra 24×7 Cow Care)
+│   ├── /foundation/green-mission       # Green Mission (Tree Plantations)
+│   ├── /foundation/health-camps        # Health Camps
+│   ├── /foundation/cleanliness-drives  # Cleanliness Drives
+│   ├── /foundation/community-welfare   # Community Welfare Programs
+│   └── /foundation/mission-navdhara-2040 # Mission Navdhara 2040 (Cleanest, Greenest, Purest Bilaspur)
 │
-├── /mission-2040                       # Mission 2040 (Cleanest, Greenest, Purest Bilaspur)
-│   ├── #vision                         # 2040 Vision & Three Pillars (Clean, Green, Pure)
-│   ├── #progress                       # Verified Progress Tracking Dashboard
-│   ├── #campaigns                      # Upcoming Campaigns
-│   ├── #projects                       # Completed Projects Showcase
-│   └── #volunteer                      # Volunteer Participation Form
+├── /akshya-patra                       # Redirect -> /foundation/animal-welfare
+├── /mission-2040                       # Redirect -> /foundation/mission-navdhara-2040
 │
 ├── /health-articles                    # Health Awareness Articles Index (Filterable)
 │   └── /health-articles/[slug]         # Individual Bilingual Article Page
