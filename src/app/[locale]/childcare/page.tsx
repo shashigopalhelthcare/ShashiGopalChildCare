@@ -1,30 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import {
-  ArrowRight,
-  Award,
-  Baby,
-  BookOpen,
-  FileText,
-  GraduationCap,
-  HeartHandshake,
-  HeartPulse,
-  MapPin,
-  ShieldCheck,
-  Stethoscope,
-  Trees,
-} from 'lucide-react';
-import { Link } from '@/i18n/routing';
-import { Container, Section } from '@/components/ui/Section';
-import { Eyebrow, Heading, Text } from '@/components/ui/Typography';
-import { LinkButton } from '@/components/ui/Button';
-import { Reveal } from '@/components/motion/Reveal';
-import { CoinReveal } from '@/components/home/CoinReveal';
-import { ChildcareHero } from '@/components/childcare/ChildcareHero';
-import {
-  JourneyTimeline,
-  type TimelineEntry,
-} from '@/components/childcare/JourneyTimeline';
+import dynamic from 'next/dynamic';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { SectionSkeleton } from '@/components/ui/Loading';
+import { ChildcareAmbientBackground } from '@/components/childcare/ChildcareAmbientBackground';
+import { ChildcareEditorialHero } from '@/components/childcare/ChildcareEditorialHero';
+import { QualificationCarousel } from '@/components/childcare/QualificationCarousel';
+import { SundayInitiativeBanner } from '@/components/childcare/SundayInitiativeBanner';
+import { CHILDCARE_INFO_CARDS } from '@/lib/childcare-info-cards';
+import { DOCTOR_QUALIFICATIONS } from '@/lib/qualifications-data';
+import type { PathChapter } from '@/components/childcare/LittleStepsJourney';
+
+const LittleStepsJourney = dynamic(
+  () =>
+    import('@/components/childcare/LittleStepsJourney').then(
+      (mod) => mod.LittleStepsJourney
+    ),
+  { loading: () => <SectionSkeleton /> }
+);
 
 export async function generateMetadata({
   params,
@@ -40,439 +34,247 @@ export async function generateMetadata({
 }
 
 export default async function ChildcarePage() {
+  const locale = await getLocale();
+  const isHi = locale === 'hi';
   const t = await getTranslations('Childcare');
-  const home = await getTranslations('Home');
+  const common = await getTranslations('Common');
 
-  const qualItems = t.raw('qualItems') as TimelineEntry[];
-  const servicesList = t.raw('servicesList') as {
-    title: string;
-    detail: string;
-  }[];
-  const eduItems = t.raw('eduItems') as {
-    title: string;
-    detail: string;
-  }[];
+  const hasPortrait = fs.existsSync(
+    path.join(process.cwd(), 'public/images/dr-shukla-hero.webp')
+  );
 
-  const serviceIcons = [Stethoscope, Baby, HeartPulse, ShieldCheck] as const;
+  const chapters: PathChapter[] = isHi
+    ? [
+        {
+          id: 'about-doctor',
+          line1: 'मिलिए डॉ.',
+          line2: 'रोशन शुक्ला से।',
+          subtitle: 'डॉ. रोशन शुक्ला एक समर्पित बाल रोग एवं नवजात शिशु विशेषज्ञ हैं, जो बिलासपुर में करुणामय और साक्ष्य-आधारित स्वास्थ्य सेवा प्रदान करने के लिए प्रतिबद्ध हैं।',
+          imageSrc: '/images/dr-shukla-green.webp',
+          imageAlt: 'डॉ. रोशन शुक्ला एक बच्चे के साथ',
+          imageShape: 'oval',
+          details: [t('aboutBio1'), t('clinicalIntro')],
+          infoCards: CHILDCARE_INFO_CARDS['about-doctor'][isHi ? 'hi' : 'en'],
+        },
+        {
+          id: 'research',
+          line1: 'करुणा की',
+          line2: 'एक जीवन यात्रा।',
+          subtitle: 'चिकित्सा करियर के शुरुआती दौर में एक व्यक्तिगत पारिवारिक स्वास्थ्य चुनौती ने डॉ. शुक्ला की रोगी देखभाल, धैर्य और सहानुभूति की समझ को गहराई दी।',
+          imageSrc: '/images/dr-shukla-nicu.webp',
+          imageAlt: 'नियोनेटल यूनिट में नवजात शिशु की देखभाल करते डॉ. रोशन शुक्ला',
+          imageShape: 'arch',
+          details: [t('aboutBio2'), t('researchIntro')],
+          infoCards: CHILDCARE_INFO_CARDS.research[isHi ? 'hi' : 'en'],
+        },
+        {
+          id: 'medical-education',
+          line1: 'भावी चिकित्सकों',
+          line2: 'का शिक्षण।',
+          subtitle: 'एमबीबीएस विद्यार्थियों, बाल रोग स्नातकोत्तर, एनआईसीयू फेलोज़ और नर्सिंग कर्मियों के मार्गदर्शन के लिए समर्पित।',
+          imageSrc: '/images/dr-shukla-maroon.webp',
+          imageAlt: 'एक बच्चे के साथ करुणामय परामर्श करते डॉ. रोशन शुक्ला',
+          imageShape: 'pebble',
+          details: [t('eduIntro'), t('achIntro')],
+          infoCards: CHILDCARE_INFO_CARDS['medical-education'][isHi ? 'hi' : 'en'],
+        },
+        {
+          id: 'one-rupee-checkup',
+          line1: 'बड़ी देखभाल।',
+          line2: 'केवल ₹1।',
+          subtitle: 'प्रत्येक रविवार शशि गोपाल हेल्थ केयर, बिलासपुर में परिवारों के लिए सुलभ बाल चिकित्सा मार्गदर्शन।',
+          details: [t('checkupBody'), t('contactDisclaimer')],
+          infoCards: CHILDCARE_INFO_CARDS['one-rupee-checkup'][isHi ? 'hi' : 'en'],
+        },
+      ]
+    : [
+        {
+          id: 'about-doctor',
+          line1: 'Meet Dr.',
+          line2: 'Roshan Shukla.',
+          subtitle: 'Dr. Roshan Shukla is a dedicated Paediatrician and Neonatologist committed to compassionate, evidence-based newborn and child healthcare in Bilaspur.',
+          imageSrc: '/images/dr-shukla-green.webp',
+          imageAlt: 'Dr. Roshan Shukla holding a young child',
+          imageShape: 'oval',
+          details: [t('aboutBio1'), t('clinicalIntro')],
+          infoCards: CHILDCARE_INFO_CARDS['about-doctor'][isHi ? 'hi' : 'en'],
+        },
+        {
+          id: 'research',
+          line1: 'A journey of',
+          line2: 'compassion.',
+          subtitle: 'A deeply personal family health challenge early in his medical career shaped Dr. Shukla’s understanding of patient care, resilience, and empathy.',
+          imageSrc: '/images/dr-shukla-nicu.webp',
+          imageAlt: 'Dr. Roshan Shukla caring for a newborn in the neonatal unit',
+          imageShape: 'arch',
+          details: [t('aboutBio2'), t('researchIntro')],
+          infoCards: CHILDCARE_INFO_CARDS.research[isHi ? 'hi' : 'en'],
+        },
+        {
+          id: 'medical-education',
+          line1: 'Teaching',
+          line2: 'future doctors.',
+          subtitle: 'Dedicated to mentoring MBBS students, Paediatric postgraduates, NICU fellows, and nursing professionals.',
+          imageSrc: '/images/dr-shukla-maroon.webp',
+          imageAlt: 'Dr. Roshan Shukla with a child during pediatric care',
+          imageShape: 'pebble',
+          details: [t('eduIntro'), t('achIntro')],
+          infoCards: CHILDCARE_INFO_CARDS['medical-education'][isHi ? 'hi' : 'en'],
+        },
+        {
+          id: 'one-rupee-checkup',
+          line1: 'Big care.',
+          line2: 'Just ₹1.',
+          subtitle: 'Every Sunday at Shashi Gopal Health Care, Bilaspur — accessible pediatric guidance for families.',
+          details: [t('checkupBody'), t('contactDisclaimer')],
+          infoCards: CHILDCARE_INFO_CARDS['one-rupee-checkup'][isHi ? 'hi' : 'en'],
+        },
+      ];
 
-  const anchors = [
-    { href: '#about-doctor', label: t('navAbout') },
-    { href: '#qualifications', label: t('navQualifications') },
-    { href: '#clinical-practice', label: t('navClinical') },
-    { href: '#research', label: t('navResearch') },
-    { href: '#medical-education', label: t('navEducation') },
-    { href: '#achievements', label: t('navAchievements') },
-    { href: '#one-rupee-checkup', label: t('navCheckup') },
-  ];
+  const highlights = isHi
+    ? [
+        {
+          title: 'उन्नत नवजात देखभाल',
+          description:
+            'डॉ. शुक्ला के पास नवजात पॉइंट-ऑफ-केयर अल्ट्रासाउंड (NEOPOCUS) में विशेष प्रशिक्षण है, जो नवजात गहन देखभाल में शीघ्र, बेडसाइड नैदानिक निर्णय लेने में सहायक होता है:',
+          items: [
+            'फेफड़ों का अल्ट्रासाउंड (Lung ultrasound)',
+            'फंक्शनल इकोकार्डियोग्राफी',
+            'क्रेनियल अल्ट्रासाउंड',
+            'एब्डॉमिनल व वैस्कुलर अल्ट्रासाउंड',
+          ],
+        },
+        {
+          title: 'भावी चिकित्सकों का शिक्षण',
+          description:
+            'नैदानिक अभ्यास के साथ-साथ डॉ. शुक्ला चिकित्सा शिक्षा और बेडसाइड मार्गदर्शन के लिए गहराई से प्रतिबद्ध हैं:',
+          items: [
+            'एमबीबीएस विद्यार्थी',
+            'बाल रोग स्नातकोत्तर',
+            'एनआईसीयू फेलोज़',
+            'नर्सिंग कर्मी',
+          ],
+        },
+        {
+          title: 'हर बच्चा स्वस्थ कल का अधिकारी है',
+          description:
+            'बिलासपुर में परिवारों के लिए समय पर और सम्मानजनक बाल चिकित्सा मार्गदर्शन पर केंद्रित मूल मूल्य:',
+          items: [
+            'सुलभता — समय पर चिकित्सा मार्गदर्शन',
+            'निवारक स्वास्थ्य देखभाल — शीघ्र पहचान',
+            'अभिभावक शिक्षा — परिवारों का सशक्तिकरण',
+          ],
+        },
+      ]
+    : [
+        {
+          title: 'Advanced Neonatal Care',
+          description:
+            'Dr. Shukla holds specialized training in Neonatal Point-of-Care Ultrasound (NEOPOCUS), supporting timely bedside clinical assessment in neonatal care:',
+          items: [
+            'Lung ultrasound',
+            'Functional echocardiography',
+            'Cranial ultrasound',
+            'Abdominal & vascular ultrasound',
+          ],
+        },
+        {
+          title: 'Teaching Future Doctors',
+          description:
+            'Alongside clinical care, Dr. Shukla is dedicated to medical education and bedside mentorship across care teams:',
+          items: [
+            'MBBS students',
+            'Paediatric postgraduates',
+            'NICU fellows',
+            'Nursing professionals',
+          ],
+        },
+        {
+          title: 'Every Child Deserves a Healthier Tomorrow',
+          description:
+            'Guided by core healthcare values focused on dignified, family-centred pediatric support in Bilaspur:',
+          items: [
+            'Accessibility — timely medical guidance',
+            'Preventive healthcare — early recognition',
+            'Parent education — empowering families',
+          ],
+        },
+      ];
 
   return (
-    <>
-      <ChildcareHero
+    <div className="relative bg-[#FAF8F5]">
+      <ChildcareAmbientBackground />
+
+      <ChildcareEditorialHero
         eyebrow={t('heroEyebrow')}
-        title={t('heroTitle')}
-        subtitle={t('heroSubtitle')}
-        anchors={anchors}
+        leftHeadline={t('heroLeftHeadline')}
+        rightHeadline={t('heroRightHeadline')}
+        doctorName={t('aboutTitle')}
+        doctorRole={t('aboutRole')}
+        tagline={t('heroTagline')}
+        photoPlaceholder={t('doctorPhotoCaption')}
+        hasPortrait={hasPortrait}
       />
 
-      {/* 1. About Dr. Roushan Shukla */}
-      <Section id="about-doctor" theme="childcare" surface="paper" bordered>
-        <Container>
-          <Reveal>
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-5">
-                <div className="flex aspect-[4/5] items-center justify-center rounded-md border border-border bg-ivory p-8 text-center">
-                  <p className="text-sm leading-relaxed text-ink-muted">
-                    {t('doctorPhotoCaption')}
-                  </p>
-                </div>
-              </div>
+      <LittleStepsJourney
+        chapters={chapters}
+        moreInfoLabel={common('learnMore')}
+      />
 
-              <div className="space-y-5 lg:col-span-7">
-                <Eyebrow>{t('aboutEyebrow')}</Eyebrow>
-                <Heading as="h2" className="text-navy">
-                  {t('aboutTitle')}
-                </Heading>
-                <p className="border-l-2 border-red pl-4 text-sm font-semibold text-purple sm:text-base">
-                  {t('aboutRole')}
-                </p>
-                <Text variant="lead">{t('aboutBio1')}</Text>
-                <Text>{t('aboutBio2')}</Text>
-                <Text variant="muted" className="rounded-sm border border-border bg-ivory p-4">
-                  {t('aboutBio3')}
-                </Text>
-              </div>
+      {/* Clinical, Academic & Philosophy Highlights */}
+      <section className="relative z-10 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {highlights.map((block) => (
+            <div
+              key={block.title}
+              className="rounded-3xl bg-white/85 backdrop-blur-sm border border-[#602D91]/12 p-7 shadow-[0_12px_36px_-18px_rgba(96,45,145,0.18)]"
+            >
+              <h2 className="font-serif text-2xl text-[#602D91] leading-snug mb-3">
+                {block.title}
+              </h2>
+              <p className="text-sm text-[#4A4458] leading-relaxed mb-4">
+                {block.description}
+              </p>
+              <ul className="space-y-2 text-sm text-[#29233D]">
+                {block.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#602D91] shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
-        </Container>
-      </Section>
+          ))}
+        </div>
+      </section>
 
-      {/* 2. Professional Qualifications & Experience */}
-      <Section id="qualifications" theme="childcare" surface="ivory" bordered>
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-4">
-              <Eyebrow>{t('qualEyebrow')}</Eyebrow>
-              <Heading as="h2" className="text-navy">
-                {t('qualTitle')}
-              </Heading>
-              <Text variant="muted">{t('qualNote')}</Text>
-            </div>
-            <div className="lg:col-span-8">
-              <JourneyTimeline entries={qualItems} />
-            </div>
-          </div>
-        </Container>
-      </Section>
+      {/* Qualifications & Academic Journey Infinite 3D Carousel */}
+      <QualificationCarousel
+        eyebrow=""
+        heading={t('qualTitle')}
+        note=""
+        items={DOCTOR_QUALIFICATIONS[isHi ? 'hi' : 'en'].filter((q) => !q.isPlaceholder)}
+        pauseLabel={isHi ? 'रोकें' : 'Pause'}
+        playLabel={isHi ? 'चलाएं' : 'Play'}
+        placeholderBadge=""
+      />
 
-      {/* 3. Hospital Introduction, Clinical Practice, Medical Services & Facilities */}
-      <Section id="clinical-practice" theme="childcare" surface="paper" bordered>
-        <Container>
-          <Reveal>
-            <div className="grid items-start gap-10 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-5">
-                <Eyebrow>{t('clinicalEyebrow')}</Eyebrow>
-                <Heading as="h2" className="text-navy">
-                  {t('clinicalTitle')}
-                </Heading>
-                <Text variant="muted">{t('clinicalIntro')}</Text>
-                <div className="mt-4 flex aspect-[16/10] items-center justify-center rounded-md border border-border bg-sage/35 p-6 text-center">
-                  <p className="text-xs text-ink-muted sm:text-sm">
-                    {t('clinicalPhotoPlaceholder')}
-                  </p>
-                </div>
-              </div>
-
-              <div className="divide-y divide-border border-y border-border lg:col-span-7">
-                {servicesList.map((service, idx) => {
-                  const Icon = serviceIcons[idx % serviceIcons.length];
-                  return (
-                    <div
-                      key={service.title}
-                      className="group flex items-start gap-4 py-5 transition-colors hover:bg-ivory/60"
-                    >
-                      <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border bg-ivory text-purple transition-transform duration-200 group-hover:scale-105">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <div className="space-y-1">
-                        <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-navy">
-                          {service.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-ink-muted">
-                          {service.detail}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* 4. Research & International Publications */}
-      <Section id="research" theme="childcare" surface="ivory" bordered>
-        <Container>
-          <Reveal>
-            <div className="max-w-3xl space-y-3">
-              <Eyebrow>{t('researchEyebrow')}</Eyebrow>
-              <Heading as="h2" className="text-navy">
-                {t('researchTitle')}
-              </Heading>
-              <Text variant="lead">{t('researchIntro')}</Text>
-            </div>
-
-            <div className="mt-8 rounded-md border border-border bg-paper p-6 sm:p-8">
-              <div className="flex items-start gap-3">
-                <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-purple" />
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-purple">
-                    {t('researchFieldsLabel')}
-                  </p>
-                  <p className="text-sm leading-relaxed text-ink-muted">
-                    {t('researchPendingEntry')}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* 5. Medical Education & Mentorship */}
-      <Section id="medical-education" theme="childcare" surface="sage" bordered>
-        <Container>
-          <Reveal>
-            <div className="mb-10 max-w-2xl space-y-2">
-              <Eyebrow className="text-green">{t('eduEyebrow')}</Eyebrow>
-              <Heading as="h2" className="text-navy">
-                {t('eduTitle')}
-              </Heading>
-              <Text variant="muted">{t('eduIntro')}</Text>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              {eduItems.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-sm border border-green/20 bg-paper p-6"
-                >
-                  <GraduationCap className="mb-3 h-5 w-5 text-green" />
-                  <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* 6. Achievements & Recognitions */}
-      <Section id="achievements" theme="childcare" surface="paper" bordered>
-        <Container>
-          <Reveal>
-            <div className="grid items-start gap-8 lg:grid-cols-12">
-              <div className="space-y-2 lg:col-span-5">
-                <Eyebrow>{t('achEyebrow')}</Eyebrow>
-                <Heading as="h2" className="text-navy">
-                  {t('achTitle')}
-                </Heading>
-                <Text variant="muted">{t('achIntro')}</Text>
-              </div>
-              <div className="lg:col-span-7">
-                <div className="flex items-start gap-3 rounded-sm border border-border bg-ivory p-6">
-                  <Award className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                  <p className="text-sm leading-relaxed text-ink-muted">
-                    {t('achPending')}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* 7. Daily ₹1 Checkup Initiative */}
-      <Section id="one-rupee-checkup" theme="childcare" surface="purple" className="py-16 md:py-20">
-        <Container>
-          <Reveal>
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="flex items-center gap-6 lg:col-span-7">
-                <CoinReveal />
-                <div className="space-y-2">
-                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.08em] text-gold">
-                    {t('checkupEyebrow')}
-                  </span>
-                  <Heading as="h2" className="text-ivory">
-                    {t('checkupTitle')}
-                  </Heading>
-                  <p className="max-w-[54ch] text-sm leading-relaxed text-ivory/85 sm:text-base">
-                    {t('checkupBody')}
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4 border-t border-ivory/20 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold">
-                    {t('checkupTimingLabel')}
-                  </p>
-                  <p className="mt-1 text-sm text-ivory/90">
-                    {t('checkupTimingValue')}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold">
-                    {t('checkupEligibilityLabel')}
-                  </p>
-                  <p className="mt-1 text-sm text-ivory/85">
-                    {t('checkupEligibilityValue')}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* 8. Social Welfare Contributions */}
-      <Section id="social-welfare" surface="ivory" bordered>
-        <Container>
-          <Reveal>
-            <div className="mb-8 max-w-2xl space-y-2">
-              <Eyebrow>{t('welfareEyebrow')}</Eyebrow>
-              <Heading as="h2" className="text-navy">
-                {t('welfareTitle')}
-              </Heading>
-              <Text variant="muted">{t('welfareIntro')}</Text>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              <Link
-                href="/akshya-patra"
-                className="group flex flex-col justify-between rounded-sm border border-border border-l-4 border-l-gold bg-paper p-6 transition-colors hover:border-purple"
-              >
-                <div className="space-y-2">
-                  <HeartHandshake className="h-5 w-5 text-gold" />
-                  <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-navy">
-                    {t('welfareAkshyaTitle')}
-                  </h3>
-                  <p className="text-sm text-ink-muted">{t('welfareAkshyaDesc')}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-purple">
-                  {home('akshyaAction')}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-
-              <Link
-                href="/mission-2040"
-                className="group flex flex-col justify-between rounded-sm border border-border border-l-4 border-l-green bg-paper p-6 transition-colors hover:border-purple"
-              >
-                <div className="space-y-2">
-                  <Trees className="h-5 w-5 text-green" />
-                  <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-navy">
-                    {t('welfareMissionTitle')}
-                  </h3>
-                  <p className="text-sm text-ink-muted">{t('welfareMissionDesc')}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-purple">
-                  {home('missionAction')}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* Healthcare Awareness, Announcements & Gallery */}
-      <Section id="awareness-gallery" surface="paper" bordered>
-        <Container>
-          <Reveal>
-            <div className="mb-8 max-w-2xl space-y-2">
-              <Eyebrow>{t('awarenessEyebrow')}</Eyebrow>
-              <Heading as="h2" className="text-navy">
-                {t('awarenessTitle')}
-              </Heading>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              <Link
-                href="/health-articles"
-                className="group flex flex-col justify-between rounded-sm border border-border bg-ivory p-6 transition-colors hover:border-purple"
-              >
-                <div className="space-y-2">
-                  <FileText className="h-5 w-5 text-purple" />
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-navy">
-                    {t('awarenessArticlesTitle')}
-                  </h3>
-                  <p className="text-sm text-ink-muted">{t('awarenessArticlesDesc')}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-purple">
-                  {home('newsLinkArticles')}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-
-              <Link
-                href="/announcements"
-                className="group flex flex-col justify-between rounded-sm border border-border bg-ivory p-6 transition-colors hover:border-purple"
-              >
-                <div className="space-y-2">
-                  <HeartPulse className="h-5 w-5 text-red" />
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-navy">
-                    {t('awarenessAnnouncementsTitle')}
-                  </h3>
-                  <p className="text-sm text-ink-muted">{t('awarenessAnnouncementsDesc')}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-purple">
-                  {home('newsLinkAnnouncements')}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-
-              <Link
-                href="/gallery"
-                className="group flex flex-col justify-between rounded-sm border border-border bg-ivory p-6 transition-colors hover:border-purple"
-              >
-                <div className="space-y-2">
-                  <Baby className="h-5 w-5 text-green" />
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-navy">
-                    {t('awarenessGalleryTitle')}
-                  </h3>
-                  <p className="text-sm text-ink-muted">{t('awarenessGalleryDesc')}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-purple">
-                  {home('newsLinkGallery')}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* Contact Information & Informational Disclaimer */}
-      <Section id="contact-info" surface="ivory" bordered>
-        <Container>
-          <Reveal>
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-8">
-                <Eyebrow>{t('contactEyebrow')}</Eyebrow>
-                <Heading as="h2" className="text-navy">
-                  {t('contactTitle')}
-                </Heading>
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-purple">
-                      {home('contactAddressLabel')}
-                    </p>
-                    <p className="mt-1 text-sm text-ink-muted">
-                      {home('contactAddressValue')}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-purple">
-                      {home('contactPhoneLabel')}
-                    </p>
-                    <p className="mt-1 text-sm text-ink-muted">
-                      {home('contactPhoneValue')}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-purple">
-                      {home('contactHoursLabel')}
-                    </p>
-                    <p className="mt-1 text-sm text-ink-muted">
-                      {home('contactHoursValue')}
-                    </p>
-                  </div>
-                </div>
-                <div className="pt-2">
-                  <LinkButton href="/contact" variant="primary" size="sm">
-                    <MapPin className="h-4 w-4" />
-                    <span>{home('contactCta')}</span>
-                  </LinkButton>
-                </div>
-              </div>
-
-              <div className="rounded-sm border border-purple/20 bg-paper p-6 lg:col-span-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-red">
-                  {home('checkupScopeLabel')}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  {t('contactDisclaimer')}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-    </>
+      <SundayInitiativeBanner
+        badgeText={isHi ? 'हर रविवार' : 'Every Sunday'}
+        headlineLine1={isHi ? 'एक छोटा सिक्का।' : 'A Little Coin.'}
+        headlineLine2={isHi ? 'एक बड़ा उद्देश्य।' : 'A Greater Purpose.'}
+        subheading={isHi ? '₹1 रविवार पहल' : '₹1 Sunday Initiative'}
+        description={
+          isHi
+            ? 'प्रत्येक रविवार — शशि गोपाल हेल्थ केयर, बिलासपुर में।'
+            : 'Every Sunday at Shashi Gopal Health Care, Bilaspur.'
+        }
+        disclaimer={common('informationalNotice')}
+        contactLabel={t('contactTitle')}
+        articlesLabel={t('awarenessArticlesTitle')}
+        coinAltFront={isHi ? 'भारतीय ₹1 सिक्का' : 'Indian ₹1 silver coin'}
+        coinAltBack={isHi ? 'भारतीय ₹1 सिक्का (अशोक स्तंभ)' : 'Indian ₹1 coin obverse'}
+      />
+    </div>
   );
 }
