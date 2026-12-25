@@ -11,7 +11,9 @@
   },
   "Nav": {
     "home": "Home",
-    "childcare": "Child Health Care",
+    "childcare": "ChildCare",
+    "foundation": "Navdhara Foundation",
+    "foundationOverview": "Foundation Overview",
     "akshyaPatra": "Akshya Patra",
     "mission2040": "Mission 2040",
     "articles": "Health Articles",
@@ -24,9 +26,18 @@
     "languageSwitch": "Switch language"
   },
   "Home": {
+    "visionLead": "One Vision.",
+    "visionAccent": "Two Paths of Care.",
+    "visionTagline": "Nurturing lives. Building a better tomorrow.",
+    "treeChildcareTitle": "ShashiGopal ChildCare",
+    "treeChildcareSubtitle": "Compassionate care for every child.",
+    "treeChildcareCta": "Explore ChildCare",
+    "treeFoundationTitle": "ShashiGopal Navdhara Foundation",
+    "treeFoundationSubtitle": "Together for a better tomorrow.",
+    "treeFoundationCta": "Explore Foundation",
     "heroEyebrow": "Shashi Gopal Health Care · Bilaspur, Chhattisgarh",
     "heroTitle": "Dedicated Child Health Care & Community Service",
-    "heroSubtitle": "Led by Dr. Roushan Shukla, Child Care Specialist, Researcher & Medical Educator—uniting compassionate pediatric care with Akshya Patra cow welfare and Mission 2040.",
+    "heroSubtitle": "Led by Dr. Roshan Shukla, Consultant Paediatrician, Neonatologist & Medical Educator—uniting compassionate pediatric care with Shashi Gopal Navdhara Foundation.",
     "heroCtaPrimary": "Explore Child Health Care",
     "heroCtaSecondary": "Discover Mission 2040",
     "heroImagePlaceholder": "[PENDING CLIENT PHOTO: Shashi Gopal Health Care — Pediatric Care & Child-Friendly Environment]",
@@ -53,11 +64,11 @@
     "missionDesc": "Civic and environmental drives focused on tree plantations, neighborhood cleanliness, and long-term ecological awareness.",
     "missionAction": "Explore Mission 2040",
     "doctorEyebrow": "Clinician · Researcher · Medical Educator",
-    "doctorHeading": "About Dr. Roushan Shukla",
-    "doctorName": "Dr. Roushan Shukla",
-    "doctorCredentials": "Child Care Specialist · [PENDING CLIENT INPUT: Verified Degrees & Registration]",
-    "doctorBio": "Dr. Roushan Shukla is a dedicated Child Care Specialist at Shashi Gopal Health Care, Bilaspur. Alongside clinical pediatric practice, he has numerous research articles published in international medical journals and actively teaches and mentors postgraduate pediatric residents and neonatology fellows.",
-    "doctorPhotoPlaceholder": "[PENDING CLIENT PHOTO: Approved Photograph of Dr. Roushan Shukla]",
+    "doctorHeading": "About Dr. Roshan Shukla",
+    "doctorName": "Dr. Roshan Shukla",
+    "doctorCredentials": "Consultant Paediatrician | Neonatologist | Medical Educator",
+    "doctorBio": "Dr. Roshan Shukla is a dedicated Paediatrician and Neonatologist committed to compassionate, evidence-based newborn and child healthcare in Bilaspur, alongside teaching and community service.",
+    "doctorPhotoPlaceholder": "Dr. Roshan Shukla — Shashi Gopal Health Care, Bilaspur",
     "doctorResearchTitle": "Research & International Publications",
     "doctorResearchBody": "Published research articles in international medical journals. Verified publication titles, authors, journal names, dates, abstracts, and DOI links will be listed once supplied.",
     "doctorTeachingTitle": "Medical Education & Mentorship",
@@ -109,10 +120,13 @@
   },
   "Forms": {
     "name": "Full Name",
+    "fullName": "Full Name",
     "phone": "Phone Number",
     "email": "Email Address (Optional)",
+    "emailOptional": "Email Address (Optional)",
     "message": "Message or Area of Interest",
     "submit": "Submit Inquiry",
+    "submitVolunteer": "Join as Volunteer",
     "submitting": "Submitting...",
     "successTitle": "Thank you for reaching out",
     "successBody": "Your inquiry has been recorded. Our team in Bilaspur will review it shortly.",
@@ -135,11 +149,18 @@
     "subtitle": "Online donations are not active yet. We are preparing a transparent, verified contribution system for our initiatives."
   },
   "Childcare": {
-    "metaTitle": "Shashi Gopal Health Care — Dr. Roushan Shukla, Child Care Specialist",
-    "metaDesc": "Child healthcare services, Dr. Roushan Shukla's biography, qualifications, international research publications, medical education, daily ₹1 checkup initiative, and Bilaspur contact details.",
+    "metaTitle": "Shashi Gopal Health Care — Dr. Roshan Shukla, Consultant Paediatrician & Neonatologist",
+    "metaDesc": "Child healthcare services, Dr. Roshan Shukla's profile, academic journey, NEOPOCUS neonatal training, medical education, ₹1 Sunday initiative, and Bilaspur contact details.",
     "heroEyebrow": "Shashi Gopal Health Care · Bilaspur, Chhattisgarh",
+    "heroLeftHeadline": "Nurturing little lives.",
+    "heroRightHeadline": "Shaping brighter futures.",
+    "heroTagline": "Compassion in Care. Excellence in Medicine.",
     "heroTitle": "Dedicated Child Health Care, Research & Medical Education",
-    "heroSubtitle": "Led by Dr. Roushan Shukla, Child Care Specialist—combining compassionate pediatric practice with international medical research, resident mentorship, and community care.",
+    "heroSubtitle": "Led by Dr. Roshan Shukla, Consultant Paediatrician and Neonatologist—combining compassionate pediatric practice with neonatal ultrasound expertise, medical education, and community care.",
+    "dedicationEyebrow": "02 · Dedication to Child Healthcare",
+    "dedicationTitle": "Every Child Deserves Gentle, Evidence-Led Care",
+    "dedicationBody": "At Shashi Gopal Health Care in Bilaspur, pediatric care is shaped around listening closely to parents, protecting infant comfort, and grounding every clinical decision in sound pediatric science.",
+    "chapterLabel": "Chapter",
     "navAbout": "About Dr. Shukla",
     "navQualifications": "Qualifications",
     "navClinical": "Clinical Care",
@@ -148,12 +169,12 @@
     "navAchievements": "Achievements",
     "navCheckup": "₹1 Checkup",
     "aboutEyebrow": "1 · About the Physician",
-    "aboutTitle": "Dr. Roushan Shukla",
-    "aboutRole": "Child Care Specialist · Clinician, Researcher & Medical Educator",
-    "aboutBio1": "Dr. Roushan Shukla serves as a Child Care Specialist at Shashi Gopal Health Care in Bilaspur, Chhattisgarh, dedicated to accessible, evidence-based pediatric and neonatal care.",
-    "aboutBio2": "Alongside his clinical practice, Dr. Shukla has numerous research articles published in international medical journals and is actively involved in teaching and mentoring postgraduate pediatric residents and neonatology fellows.",
-    "aboutBio3": "[PENDING CLIENT INPUT: Detailed personal biography, clinical philosophy, and career story of Dr. Roushan Shukla.]",
-    "doctorPhotoCaption": "[PENDING CLIENT PHOTO: Approved Photograph of Dr. Roushan Shukla]",
+    "aboutTitle": "Dr. Roshan Shukla",
+    "aboutRole": "Consultant Paediatrician | Neonatologist | Medical Educator",
+    "aboutBio1": "Dr. Roshan Shukla is a dedicated Paediatrician and Neonatologist committed to compassionate, evidence-based newborn and child healthcare. With advanced clinical training and a passion for medical education, he strives to make quality healthcare more accessible to families in Bilaspur.",
+    "aboutBio2": "A deeply personal family health challenge early in his medical career shaped Dr. Shukla’s understanding of patient care, resilience, and empathy.",
+    "aboutBio3": "His experiences strengthened his belief that medicine is not only about treating illnesses, but also about standing beside families during their most difficult moments.",
+    "doctorPhotoCaption": "Dr. Roshan Shukla — Shashi Gopal Health Care, Bilaspur",
     "qualEyebrow": "2 · Credentials & Journey",
     "qualTitle": "Professional Qualifications & Experience",
     "qualNote": "Verified degrees, medical council registration, and institutional appointments will be displayed here once confirmed.",
@@ -195,12 +216,12 @@
     ],
     "researchEyebrow": "4 · Academic Scholarship",
     "researchTitle": "Research & International Publications",
-    "researchIntro": "Dr. Roushan Shukla has authored numerous research articles published in international medical journals. Verified publication records—including article titles, authors, journal names, publication dates, abstracts, DOIs, and external links—will appear below once supplied.",
+    "researchIntro": "Dr. Roshan Shukla holds specialized training in Neonatal Point-of-Care Ultrasound (NEOPOCUS) and remains committed to evidence-based pediatric and neonatal care.",
     "researchFieldsLabel": "Publication Record Structure",
     "researchPendingEntry": "[PENDING CLIENT INPUT: Verified International Medical Journal Publication Entries (Title, Authors, Journal Name, Publication Date, Abstract, DOI & External Link)]",
     "eduEyebrow": "5 · Academic Leadership",
     "eduTitle": "Medical Education & Mentorship",
-    "eduIntro": "Dr. Roushan Shukla is actively involved in teaching and mentoring postgraduate pediatric residents and neonatology fellows, fostering clinical rigor and compassionate bedside care.",
+    "eduIntro": "Dr. Roshan Shukla is dedicated to teaching and mentoring MBBS students, Paediatric postgraduates, NICU fellows, and nursing professionals, fostering clinical rigor and compassionate bedside care.",
     "eduItems": [
       {
         "title": "Postgraduate Pediatric Residents",
@@ -299,5 +320,253 @@
     "contactAddressValue": "[PENDING CLIENT INPUT: Akshya Patra Address in Bilaspur, CG]",
     "contactCoordinatorLabel": "Volunteer Coordinator",
     "contactCoordinatorValue": "[PENDING CLIENT INPUT: Coordinator Phone & Email]"
+  },
+  "Mission2040": {
+    "metaTitle": "Mission 2040 — Cleanest. Greenest. Purest. Bilaspur.",
+    "metaDesc": "Mission 2040 civic and environmental movement in Bilaspur, Chhattisgarh: cleanliness drives, tree plantations, environmental awareness, roadmap, and volunteer participation.",
+    "heroEyebrow": "Civic & Environmental Movement · Bilaspur",
+    "heroTitle": "Mission 2040 — Cleanest. Greenest. Purest. Bilaspur.",
+    "heroSubtitle": "A long-term public movement inviting citizens, families, and youth in Bilaspur to build cleaner streets, greener neighborhoods, and purer air and water.",
+    "sceneEyebrow": "Illustrative City Vision",
+    "sceneTitle": "How Three Collective Actions Transform a Neighborhood",
+    "sceneDisclaimer": "Illustrative visualization inspired by Bilaspur—representing our shared civic goals rather than actual current conditions or completed future projects.",
+    "stageAll": "Full Transformation",
+    "stageCleanest": "1. Cleanest",
+    "stageGreenest": "2. Greenest",
+    "stagePurest": "3. Purest",
+    "stageCleanDesc": "Scattered waste is gathered into segregated collection bins, revealing clean, welcoming streets.",
+    "stageGreenDesc": "Native saplings take root and grow into shade-giving trees across public spaces.",
+    "stagePureDesc": "Cloudy, stagnant water clears with gentle ripples, brightening the surrounding ecosystem.",
+    "cleanestEyebrow": "Pillar 01 · Cleanest Bilaspur",
+    "cleanestTitle": "Clean Streets & Responsible Waste Stewardship",
+    "cleanestBody": "Organized neighborhood cleanliness drives, segregated waste awareness, and community responsibility for public spaces.",
+    "greenestEyebrow": "Pillar 02 · Greenest Bilaspur",
+    "greenestTitle": "Native Tree Plantations & Urban Canopy",
+    "greenestBody": "Sustained plantation drives focusing on native species, post-plantation care, and greener schools, parks, and roadsides.",
+    "purestEyebrow": "Pillar 03 · Purest Bilaspur",
+    "purestTitle": "Water Stewardship, Clean Air & Ecological Awareness",
+    "purestBody": "Community education around water conservation, reduced plastic usage, and healthier air for Bilaspur's next generation.",
+    "campaignsEyebrow": "Field Action",
+    "campaignsTitle": "Upcoming Campaigns & Completed Projects",
+    "filterAll": "All",
+    "filterUpcoming": "Upcoming Campaigns",
+    "filterCompleted": "Completed Projects",
+    "campaignsPending": "[PENDING CLIENT INPUT: Verified upcoming campaigns (title, date, Bilaspur location, volunteer briefing) and completed project reports will appear here once supplied.]",
+    "awarenessEyebrow": "Civic Education",
+    "awarenessTitle": "Environmental Awareness",
+    "awarenessItems": [
+      {
+        "title": "Source Waste Segregation",
+        "detail": "Practical household habits for separating wet organic waste from dry recyclables."
+      },
+      {
+        "title": "Sapling Survival & Care",
+        "detail": "Focusing not only on planting saplings, but watering and protecting them through their first years."
+      },
+      {
+        "title": "Water & Plastic Restraint",
+        "detail": "Reducing single-use plastics near local water bodies and community spaces."
+      }
+    ],
+    "roadmapEyebrow": "Long-Term Direction",
+    "roadmapTitle": "Mission Roadmap Toward 2040",
+    "roadmapItems": [
+      {
+        "phase": "Foundation Phase",
+        "title": "Neighborhood Drives & Volunteer Network",
+        "detail": "[PENDING CLIENT INPUT: Verified founding milestones and initial Bilaspur ward coverage.]"
+      },
+      {
+        "phase": "Expansion Phase",
+        "title": "Sustained Plantations & School Awareness",
+        "detail": "[PENDING CLIENT INPUT: Verified medium-term civic partnerships and plantation targets.]"
+      },
+      {
+        "phase": "2040 Horizon",
+        "title": "Cleanest, Greenest, Purest Bilaspur",
+        "detail": "Self-sustaining civic habits passed to the next generation across Bilaspur."
+      }
+    ],
+    "impactEyebrow": "Verified Progress",
+    "impactTitle": "Progress & Verified Impact",
+    "impactNote": "Progress bars and counters below display only verified, auditable Mission 2040 figures once confirmed.",
+    "impactMetrics": [
+      {
+        "label": "Trees Planted & Nurtured",
+        "status": "[PENDING CLIENT INPUT: Verified Count]"
+      },
+      {
+        "label": "Cleanliness Drives Completed",
+        "status": "[PENDING CLIENT INPUT: Verified Count]"
+      },
+      {
+        "label": "Active Community Volunteers",
+        "status": "[PENDING CLIENT INPUT: Verified Count]"
+      }
+    ],
+    "volunteerEyebrow": "Join the Movement",
+    "volunteerTitle": "Volunteer for Mission 2040",
+    "volunteerBody": "Participate in upcoming Bilaspur cleanliness drives, tree plantations, or awareness workshops. Share your contact details and availability below."
+  },
+  "DonatePage": {
+    "metaTitle": "Donation Portal (Coming Soon) — Shashi Gopal Health Care",
+    "metaDesc": "Donations are not currently being accepted online. Learn about future support opportunities for Shashi Gopal Health Care, Akshya Patra, and Mission 2040.",
+    "badge": "Coming Soon · Not Currently Accepting Donations",
+    "title": "Preparing a Transparent Path for Future Community Support",
+    "subtitle": "Online and offline donations are not currently being accepted through this website. We are establishing a verified, auditable framework before opening any contribution channels.",
+    "noticeTitle": "Important Notice",
+    "noticeBody": "This website does not process payments, display UPI QR codes, or collect financial transactions at this time.",
+    "futureEyebrow": "Future Support Opportunities",
+    "futureTitle": "Where Future Verified Contributions Will Help",
+    "futureAreas": [
+      {
+        "title": "Shashi Gopal Health Care — ₹1 Checkup",
+        "detail": "Supporting accessible pediatric guidance for families in Bilaspur."
+      },
+      {
+        "title": "Akshya Patra — 24×7 Cow Care",
+        "detail": "Sustaining daily fresh fodder, clean water, and shelter for cows."
+      },
+      {
+        "title": "Mission 2040 — Clean, Green Bilaspur",
+        "detail": "Funding native saplings, neighborhood cleanliness tools, and awareness drives."
+      }
+    ],
+    "meanwhileTitle": "How You Can Participate Today",
+    "meanwhileBody": "You can support Akshya Patra and Mission 2040 right now by volunteering your time in Bilaspur.",
+    "meanwhileCta": "Explore Volunteer Opportunities"
+  },
+  "ContactPage": {
+    "metaTitle": "Contact Us — Shashi Gopal Health Care, Bilaspur",
+    "metaDesc": "Contact details, clinic hours, Bilaspur location, and initiative-specific inquiries for Shashi Gopal Health Care and Navdhara Foundation.",
+    "eyebrow": "Bilaspur, Chhattisgarh",
+    "title": "Contact Us",
+    "subtitle": "Reach Shashi Gopal Health Care or Navdhara Foundation.",
+    "mapTitle": "Location",
+    "mapPlaceholder": "Bilaspur, Chhattisgarh",
+    "directionsCta": "Open Location on Google Maps",
+    "socialTitle": "Social Channels",
+    "socialPending": "Official links coming soon.",
+    "inquiryTitle": "Send a Message",
+    "inquiryBody": "Have a question about our initiatives or community programs? Send us a message below.",
+    "categories": [
+      {
+        "name": "Shashi Gopal Health Care",
+        "address": "Bilaspur, Chhattisgarh",
+        "phone": "+91 88397 74707",
+        "email": "",
+        "hours": ""
+      },
+      {
+        "name": "Shashi Gopal Navdhara Foundation",
+        "address": "Bilaspur, Chhattisgarh",
+        "phone": "+91 88397 74707",
+        "email": "shashigopalnavdharafoundation@gmail.com",
+        "hours": ""
+      },
+      {
+        "name": "Mission Navdhara 2040",
+        "address": "Bilaspur, Chhattisgarh",
+        "phone": "+91 88397 74707",
+        "email": "shashigopalnavdharafoundation@gmail.com",
+        "hours": ""
+      }
+    ]
+  },
+  "PrivacyPage": {
+    "metaTitle": "Privacy & Informational Notice — Shashi Gopal Health Care",
+    "metaDesc": "Privacy notice and informational scope for Shashi Gopal Health Care, Akshya Patra, and Mission 2040.",
+    "eyebrow": "Transparency & Privacy",
+    "title": "Privacy & Informational Policy",
+    "sections": [
+      {
+        "heading": "1. Informational Website Only",
+        "body": "Shashi Gopal Health Care's website is strictly informational. It does not provide online appointment booking, patient accounts, electronic medical records (EMR), or online prescriptions."
+      },
+      {
+        "heading": "2. Volunteer & General Inquiry Data",
+        "body": "When you submit a volunteer or contact inquiry, your name, phone number, optional email, and message are used solely by our Bilaspur coordination team to respond to your request."
+      },
+      {
+        "heading": "3. No Financial Transactions",
+        "body": "This website does not collect payments, bank details, or online donations at this time."
+      },
+      {
+        "heading": "4. Language Preference",
+        "body": "Your selected language (English or Hindi) is stored in a functional browser cookie so the site remembers your preference across visits."
+      }
+    ]
+  },
+  "Resources": {
+    "articlesTitle": "Health Articles",
+    "articlesSubtitle": "Pediatric health guidance from Shashi Gopal Health Care.",
+    "announcementsTitle": "Announcements",
+    "announcementsSubtitle": "Latest notices and updates.",
+    "galleryTitle": "Gallery",
+    "gallerySubtitle": "Photo albums from our healthcare and community initiatives."
+  },
+  "States": {
+    "notFoundTitle": "Page Not Found",
+    "notFoundBody": "The page you are looking for may have moved or is not available.",
+    "backHome": "Return to Home",
+    "errorTitle": "Something went wrong",
+    "errorBody": "We encountered an unexpected issue loading this page. Please try again.",
+    "retry": "Try again"
+  },
+  "Foundation": {
+    "metaTitle": "Shashi Gopal Navdhara Foundation — Bilaspur, Chhattisgarh",
+    "metaDesc": "Explore Shashi Gopal Navdhara Foundation initiatives: Blood Donation, Animal Welfare (Akshya Patra), Green Mission, Health Camps, Cleanliness Drives, Community Welfare, and Mission Navdhara 2040.",
+    "eyebrow": "Pillar 02 · Civic, Humanitarian & Environmental Action",
+    "title": "Shashi Gopal Navdhara Foundation",
+    "subtitle": "Uniting community volunteers in Bilaspur across blood donation, animal welfare, green cover, health camps, cleanliness, and Mission Navdhara 2040.",
+    "initiativesHeading": "Foundation Initiatives",
+    "exploreCta": "Explore Initiative",
+    "backToFoundation": "All Foundation Initiatives",
+    "volunteerTitle": "Volunteer with Navdhara Foundation",
+    "volunteerBody": "Share your details to participate in upcoming Bilaspur drives and community programs.",
+    "pendingNote": "Verified schedules, registration details, and impact metrics will appear here upon client confirmation."
+  },
+  "AdminAuth": {
+    "brandName": "Shashi Gopal Health Care",
+    "loginTitle": "Admin CMS Sign In",
+    "loginSubtitle": "Authorized administrators and editors only.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "forgotPasswordLink": "Forgot Password?",
+    "signInButton": "Sign In",
+    "signingInButton": "Signing in...",
+    "resetSuccessBanner": "Your password has been updated. Please sign in with your new password.",
+    "forgotTitle": "Forgot Password",
+    "forgotSubtitle": "Enter your registered administrator email address to receive a recovery link.",
+    "registeredEmailLabel": "Registered Email",
+    "sendResetLinkButton": "Send Reset Link",
+    "sendingResetLinkButton": "Sending Reset Link...",
+    "resendCooldownPrefix": "Resend available in",
+    "backToLogin": "Back to Login",
+    "invalidEmailError": "Please enter a valid email address.",
+    "forgotGenericSuccess": "If an eligible account exists with this email address, password reset instructions will be sent to its inbox.",
+    "forgotRateLimitError": "Too many requests. Please wait before trying again.",
+    "resetTitle": "Set New Password",
+    "resetSubtitle": "Choose a strong password of at least 12 characters for your admin account.",
+    "newPasswordLabel": "New Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "strengthLabel": "Password strength",
+    "strengthWeak": "Weak",
+    "strengthFair": "Fair",
+    "strengthGood": "Good",
+    "strengthStrong": "Strong",
+    "minLengthRule": "At least 12 characters",
+    "mismatchError": "Passwords do not match.",
+    "resetButton": "Reset Password",
+    "resettingButton": "Updating Password...",
+    "resetSuccessTitle": "Password Updated",
+    "resetSuccessBody": "Your existing sessions have been signed out. Redirecting to Admin Sign In...",
+    "invalidOrExpiredTitle": "Recovery Link Invalid or Expired",
+    "invalidOrExpiredBody": "This password reset link is invalid, already used, or has expired. Please request a new recovery link.",
+    "unauthorizedTitle": "Account Not Authorized",
+    "unauthorizedBody": "This account does not have active administrator or editor permissions.",
+    "requestNewLink": "Request New Reset Link"
   }
 }
